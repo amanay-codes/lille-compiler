@@ -43,6 +43,7 @@ parser::RecoveryResult parser::test_and_skip(TokenSet first, TokenSet follow) {
            !contains(scan->this_token()->get_sym(), follow)) {
         scan->get_token();
     }
+    // Reaching a FIRST token lets the current parser construct resume.
     if (have(S::end_of_program)) return RecoveryResult::eof;
     return contains(scan->this_token()->get_sym(), first)
         ? RecoveryResult::first : RecoveryResult::follow;
