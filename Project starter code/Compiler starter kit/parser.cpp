@@ -66,6 +66,7 @@ void parser::recover_declaration() {
     if (result == RecoveryResult::follow && have(S::semicolon_sym))
         scan->get_token(); // declaration/block owns the semicolon.
 }
+// Avoid misleading semantic diagnostics after a syntax error.
 void parser::semantic_error(int code, token* where) {
     if (!syntax_damaged) errors->flag(where ? where : scan->this_token(), code);
     if (syntax_damaged) throw parsing_stopped{};
