@@ -1,0 +1,8 @@
+program recover_two_missing_values is
+    a: integer;
+begin
+    a := > ;
+    a := 2;
+    a := : ;
+    a := 3;
+end recover_two_missing_values;

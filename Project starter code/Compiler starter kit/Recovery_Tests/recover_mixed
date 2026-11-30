@@ -1,0 +1,7 @@
+program recover_mixed is
+ x: integer;
+begin
+ x := > ;
+ x := missing;
+ x := 5;
+end recover_mixed;

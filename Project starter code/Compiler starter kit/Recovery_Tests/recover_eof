@@ -1,0 +1,4 @@
+program recover_eof is
+    x: integer;
+begin
+    x := >

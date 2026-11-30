@@ -1,0 +1,7 @@
+program recover_follow is
+    x: integer;
+    y: integer;
+begin
+    x := > ;
+    y := 5;
+end recover_follow;

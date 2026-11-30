@@ -1,0 +1,8 @@
+program recover_if_bad_condition is
+ x: integer;
+begin
+ if then
+   x := 1;
+ end if;
+ x := 2;
+end recover_if_bad_condition;

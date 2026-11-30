@@ -1,0 +1,9 @@
+program recover_nested is
+ x: integer;
+begin
+ if true then
+  x := > ;
+  x := 8;
+ end if;
+ x := 10;
+end recover_nested;

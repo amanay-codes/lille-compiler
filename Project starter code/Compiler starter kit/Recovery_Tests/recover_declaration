@@ -1,0 +1,8 @@
+program recover_declaration is
+    a: integer;
+    b: nonsense;
+    c: integer;
+begin
+    a := 2;
+    c := a;
+end recover_declaration;

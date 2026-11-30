@@ -19,6 +19,15 @@ private:
     using K = id_table::Kind;
     using Entry = id_table::Entry;
     struct parsing_stopped {};
+    struct semantic_stopped {};
+    using TokenSet = std::initializer_list<S>;
+    enum class RecoveryResult { first, follow, eof };
+    bool syntax_damaged = false;
+    S condition_boundary = S::nul;
+    RecoveryResult test_and_skip(TokenSet first, TokenSet follow);
+    void recover_statement();
+    void recover_declaration();
+    bool primary_start() const;
     struct Actual { T type; bool modifiable; std::string identifier; };
     scanner* scan;
     error_handler* errors;

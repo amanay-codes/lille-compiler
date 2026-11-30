@@ -1,0 +1,7 @@
+program recover_first is
+    x: integer;
+    y: integer;
+begin
+    x := then 10;
+    y := 5;
+end recover_first;

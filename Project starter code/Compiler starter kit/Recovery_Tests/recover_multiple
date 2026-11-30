@@ -1,0 +1,9 @@
+program recover_multiple is
+    x: integer;
+    y: integer;
+begin
+    x := then 10;
+    y := 5;
+    x := > ;
+    y := 7;
+end recover_multiple;

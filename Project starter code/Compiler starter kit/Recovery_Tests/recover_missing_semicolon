@@ -1,0 +1,7 @@
+program recover_missing_semicolon is
+    a: integer;
+begin
+    a := 1
+    a := 2;
+    a := 3;
+end recover_missing_semicolon;

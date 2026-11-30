@@ -1,0 +1,9 @@
+program recover_while is
+ x: integer;
+begin
+ while x < 10 loop
+  x := then 3;
+  x := 4;
+ end loop;
+ x := 7;
+end recover_while;

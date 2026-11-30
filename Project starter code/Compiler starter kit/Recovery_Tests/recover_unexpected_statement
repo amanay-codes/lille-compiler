@@ -1,0 +1,6 @@
+program recover_unexpected_statement is
+ x: integer;
+begin
+  : ;
+  x := 7;
+end recover_unexpected_statement;
