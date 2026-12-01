@@ -56,6 +56,7 @@ void parser::recover_statement() {
         {S::identifier,S::exit_sym,S::return_sym,S::read_sym,S::write_sym,
          S::writeln_sym,S::null_sym,S::if_sym,S::loop_sym,S::for_sym,S::while_sym},
         {S::semicolon_sym,S::end_sym,S::elsif_sym,S::else_sym});
+    // Consume the statement separator so parsing can continue with the next statement.
     if (result == RecoveryResult::follow && have(S::semicolon_sym))
         scan->get_token(); // statement_list owns the separator.
 }
