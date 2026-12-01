@@ -509,6 +509,7 @@ parser::T parser::primary() {
         {S::comma_sym,S::semicolon_sym,S::right_paren_sym,
          S::range_sym,S::end_sym,S::elsif_sym,S::else_sym,
          condition_boundary});
+    // Retry the primary expression when recovery reaches a valid FIRST token.
     if (result == RecoveryResult::first) return primary();
     // FOLLOW belongs to the calling expression/statement construct.
     // Stop this malformed statement so no dependent semantic checks run.
