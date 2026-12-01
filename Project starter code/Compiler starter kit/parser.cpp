@@ -38,6 +38,7 @@ parser::RecoveryResult parser::test_and_skip(TokenSet first, TokenSet follow) {
         for (S candidate : tokens) if (symbol == candidate) return true;
         return false;
     };
+    // Stop recovery at EOF to avoid reading beyond the input.
     while (!have(S::end_of_program) &&
            !contains(scan->this_token()->get_sym(), first) &&
            !contains(scan->this_token()->get_sym(), follow)) {
