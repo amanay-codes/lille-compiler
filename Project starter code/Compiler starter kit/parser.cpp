@@ -144,6 +144,7 @@ void parser::block(const string& expected_end) {
         }
     }
     syntax_damaged = false;
+    // Recover at BEGIN when possible to preserve the block's statements.
     if (!have(S::begin_sym)) {
         errors->flag(scan->this_token(), 25);
         auto result = test_and_skip({S::begin_sym}, {S::end_sym});
