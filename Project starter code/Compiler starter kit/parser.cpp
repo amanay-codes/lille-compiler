@@ -323,7 +323,19 @@ void parser::check_call(Entry* target,const vector<Actual>& args,bool expression
     }
 }
 void parser::expression_list() {
-    expr();while(have(S::comma_sym)){must_be(S::comma_sym);expr();}
+    // Lille WRITE/WRITELN accepts only integer, real, and string expressions.
+    auto check_output_type = [this]() {
+        token at = current();
+        T value_type = expr();
+        if (value_type != T::unknown && value_type != T::integer &&
+            value_type != T::real && value_type != T::string)
+            semantic_error(84, &at);
+    };
+    check_output_type();
+    while (have(S::comma_sym)) {
+        must_be(S::comma_sym);
+        check_output_type();
+    }
 }
 void parser::statement() {
     if (have(S::identifier)) {
@@ -353,7 +365,14 @@ void parser::statement() {
         must_be(S::read_sym);
         bool paren=have(S::left_paren_sym);if(paren)must_be(S::left_paren_sym);
         auto names=ident_list();
-        for(auto& n:names){auto* e=find(n);if(!(e->kind==K::variable||e->kind==K::ref_param))semantic_error(85,&n);}
+        for (auto& n : names) {
+            auto* e = find(n);
+            if (!(e->kind == K::variable || e->kind == K::ref_param))
+                semantic_error(85, &n);
+            // READ targets must be numeric, not STRING or BOOLEAN variables.
+            if (e->type != T::integer && e->type != T::real)
+                semantic_error(86, &n);
+        }
         if(paren)must_be(S::right_paren_sym);
     } else if (have(S::write_sym)||have(S::writeln_sym)) {
         bool newline=have(S::writeln_sym);must_be(newline?S::writeln_sym:S::write_sym);
