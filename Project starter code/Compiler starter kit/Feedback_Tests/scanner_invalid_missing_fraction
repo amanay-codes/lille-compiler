@@ -1,0 +1,5 @@
+program decimal_case is
+  x: real;
+begin
+  x := 12.;
+end decimal_case;

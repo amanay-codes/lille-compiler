@@ -1,0 +1,5 @@
+program exponent_case is
+  x: real;
+begin
+  x := 12E+3;
+end exponent_case;

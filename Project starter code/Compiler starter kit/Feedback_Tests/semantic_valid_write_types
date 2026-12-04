@@ -1,0 +1,5 @@
+program writecase is
+begin
+  write("ok", 2, 3.5);
+  writeln();
+end writecase;

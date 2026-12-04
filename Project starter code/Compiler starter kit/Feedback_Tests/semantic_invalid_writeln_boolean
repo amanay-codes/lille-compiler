@@ -1,0 +1,4 @@
+program writecase is
+begin
+  writeln true;
+end writecase;

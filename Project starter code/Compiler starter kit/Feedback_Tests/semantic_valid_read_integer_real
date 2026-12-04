@@ -1,0 +1,6 @@
+program readcase is
+  i: integer;
+  r: real;
+begin
+  read(i,r);
+end readcase;

@@ -1,0 +1,4 @@
+program writecase is
+begin
+  write("ok", true);
+end writecase;
