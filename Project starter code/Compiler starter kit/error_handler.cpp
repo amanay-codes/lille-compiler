@@ -1,4 +1,4 @@
-// Reda Benhaimoud | CSC-4510 | Warning cleanup: remove unused locals from the unimplemented listing stub.
+// Reda Benhaimoud | CSC-4510 | Add specific scanner diagnostics for missing exponent signs and repeated decimal points.
 /*
  * error_handler.cpp
  *
@@ -210,6 +210,8 @@ void error_handler::initialize_error_messages()
 	error_message[122] = "Formal and actual parameter types do not match.";
 	error_message[123] = "Functions can only have value parameters.";
 	error_message[124] = "Empty string literal is not allowed.";
+	error_message[125] = "Exponent must include a + or - sign immediately after E.";
+	error_message[126] = "Malformed numeric literal: unexpected decimal point.";
 }
 
 

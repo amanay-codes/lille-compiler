@@ -1,4 +1,4 @@
-// Reda Benhaimoud | CSC-4510 | Warning cleanup: make length comparisons use a consistent integer type.
+// Reda Benhaimoud | CSC-4510 | Scanner feedback corrections: require signed exponents and report malformed decimal literals accurately.
 /*
  * scanner.cpp
  *
@@ -539,7 +539,7 @@ void scanner::scan_alpha()
 
 void scanner::scan_digit()
 {
-	// Number syntax: digits [ '.' digits ] [ ('E' | 'e') [ '+' | '-' ] digits ].
+	// Lille numeric syntax: digits [ '.' digits ] [ ('E' | 'e') ('+' | '-') digits ].
 	// A decimal point makes a real; an exponent alone does not make an integer real.
 	// A leading + or - is scanned separately by scan_special_symbol().
 	string number_text;
@@ -585,13 +585,20 @@ void scanner::scan_digit()
 	{
 		number_text += next_char;
 		get_char();
-		if (next_char == '+' || next_char == '-')
+		// Lille requires an explicit exponent sign, even when it is positive.
+		const bool has_exponent_sign = (next_char == '+' || next_char == '-');
+		if (has_exponent_sign)
 		{
 			negative_exponent = (next_char == '-');
 			number_text += next_char;
 			get_char();
 		}
-		if (next_char < '0' || next_char > '9')
+		else
+		{
+			error->flag(current_line_number, current_pos_on_line, 125);
+			malformed = true;
+		}
+		if (has_exponent_sign && (next_char < '0' || next_char > '9'))
 		{
 			error->flag(current_line_number, current_pos_on_line, 64);
 			malformed = true;
@@ -621,6 +628,22 @@ void scanner::scan_digit()
 		{
 			error->flag(current_line_number, current_pos_on_line, 67);
 			malformed = true;
+		}
+	}
+
+	// A second isolated dot after a numeric literal is another malformed
+	// decimal point, not an attempted Lille range (which must be two dots).
+	// Consume adjacent malformed dotted segments to avoid a misleading
+	// "range symbol expected" diagnostic for inputs such as 12.3.4.
+	if (next_char == '.' && following_char() != '.')
+	{
+		error->flag(current_line_number, current_pos_on_line, 126);
+		malformed = true;
+		while (next_char == '.' && following_char() != '.')
+		{
+			get_char();
+			while (next_char >= '0' && next_char <= '9')
+				get_char();
 		}
 	}
 
