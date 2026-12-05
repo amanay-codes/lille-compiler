@@ -1,0 +1,6 @@
+program output_args is
+begin
+    write(1, 2);
+    writeln("Hello");
+    write (1) + 2;
+end output_args;

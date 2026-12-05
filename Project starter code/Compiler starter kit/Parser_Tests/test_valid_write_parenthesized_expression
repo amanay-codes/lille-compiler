@@ -1,0 +1,4 @@
+program parentheses is
+begin
+    write (1) + 2;
+end parentheses;
