@@ -376,9 +376,51 @@ void parser::statement() {
         if(paren)must_be(S::right_paren_sym);
     } else if (have(S::write_sym)||have(S::writeln_sym)) {
         bool newline=have(S::writeln_sym);must_be(newline?S::writeln_sym:S::write_sym);
-        bool paren=have(S::left_paren_sym);if(paren)must_be(S::left_paren_sym);
-        if (!newline||starts_expression())expression_list();
-        if(paren)must_be(S::right_paren_sym);
+        bool paren=have(S::left_paren_sym);
+        if (!paren) {
+            if (!newline || starts_expression()) expression_list();
+        } else {
+            must_be(S::left_paren_sym);
+            // Parentheses may enclose an output argument list or the first
+            // primary of a longer expression, e.g. WRITE (1) + 2.
+            T first_type = T::unknown;
+            size_t argument_count = 0;
+            if (starts_expression()) {
+                do {
+                    token location = current();
+                    T type = expr();
+                    if (type != T::unknown && type != T::integer &&
+                        type != T::real && type != T::string)
+                        semantic_error(84, &location);
+                    if (argument_count == 0) first_type = type;
+                    ++argument_count;
+                    if (!have(S::comma_sym)) break;
+                    must_be(S::comma_sym);
+                } while (true);
+            } else if (!newline) {
+                syntax_error(84);
+            }
+            must_be(S::right_paren_sym);
+            // A following operator belongs to the whole expression, not
+            // to a finished WRITE/WRITELN statement. This continuation is
+            // possible only for one parenthesized expression.
+            if (one_of({S::plus_sym,S::minus_sym,S::asterisk_sym,
+                        S::slash_sym,S::power_sym,S::ampersand_sym})) {
+                token operation = current();
+                if (argument_count != 1) syntax_error(5);
+                S op = operation.get_sym();
+                must_be(op);
+                T rhs = expr();
+                if (op == S::ampersand_sym) {
+                    if (first_type != T::string || rhs != T::string)
+                        semantic_error(115, &operation);
+                } else {
+                    if (!numeric(first_type) || !numeric(rhs) ||
+                        (op == S::power_sym && rhs != T::integer))
+                        semantic_error(116, &operation);
+                }
+            }
+        }
     } else if(have(S::null_sym))must_be(S::null_sym);
     else if(have(S::if_sym))if_statement();
     else if(have(S::while_sym))while_statement();
