@@ -1,0 +1,12 @@
+program branches is
+    x : integer;
+begin
+    x := 3;
+    if x > 6 then
+        writeln "big";
+    elsif x = 3 then
+        writeln "equal";
+    else
+        writeln "other";
+    end if;
+end branches;

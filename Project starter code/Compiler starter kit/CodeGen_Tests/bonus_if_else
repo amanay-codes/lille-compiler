@@ -1,0 +1,10 @@
+program conditional is
+    x : integer;
+begin
+    x := 7;
+    if x > 5 then
+        writeln "Greater";
+    else
+        writeln "Smaller";
+    end if;
+end conditional;

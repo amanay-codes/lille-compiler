@@ -1,0 +1,7 @@
+program input_test is
+    number : integer;
+begin
+    write "Enter integer: ";
+    read number;
+    writeln "Double: " & int2string(number * 2);
+end input_test;

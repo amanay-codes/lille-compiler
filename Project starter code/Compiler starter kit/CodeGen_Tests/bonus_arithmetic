@@ -1,0 +1,8 @@
+program arithmetic is
+    x, y, total : integer;
+begin
+    x := 4;
+    y := 5;
+    total := x * y + 3;
+    writeln ("Result: " & int2string(total));
+end arithmetic;
