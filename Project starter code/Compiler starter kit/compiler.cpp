@@ -1,3 +1,4 @@
+/* Reda Benhaimoud | CSC-4510 | Code Generation: execute PAL pass after successful static semantics. */
 /* Reda Benhaimoud | CSC-4510 | Integration: construct symbol table and run semantic parser.
  * Original professor starter-code copyright and authorship follow. */
  /*************************************************************************************************
@@ -45,7 +46,7 @@
 #include "parser.h"
 #include "symbol.h"
 #include "error_handler.h"
-//#include "code_gen.h"
+#include "code_gen.h"
 #include "id_table.h"
 
 using namespace std;
@@ -210,6 +211,23 @@ bool process_command_line(int argc, char *argv[]) {
             // The parser checks the Lille grammar and reports syntax errors.
             parser syntax_parser(scan, err, id_tab);
             syntax_parser.parse();
+            // Generate executable PAL only after the original semantic parser
+            // has completed without lexical, syntax, or semantic diagnostics.
+            if (err->error_count() == 0) {
+                std::string explanation;
+                code_gen generator(source_filename, id_tab, err);
+                if (generator.generate(code_filename, explanation))
+                    cout << "PAL generated: " << code_filename << endl;
+                else {
+                    // A prior run must never leave an apparently current PAL file.
+                    std::filesystem::remove(code_filename);
+                    cout << "PAL not generated (supported subset): " << explanation << endl;
+                }
+            } else {
+                // Never present stale code as a valid result of a failed compile.
+                std::filesystem::remove(code_filename);
+                cout << "PAL not generated because the Lille program has errors." << endl;
+            }
 
 
 
